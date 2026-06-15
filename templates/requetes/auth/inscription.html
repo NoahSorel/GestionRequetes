@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block titre %}Inscription — GestionRequêtes{% endblock %}
+
+{% block contenu %}
+<div class="row justify-content-center mt-3">
+  <div class="col-sm-10 col-md-8 col-lg-7">
+
+
+<div class="text-center mb-4">
+  <img src="{% static 'images/logo.png' %}"
+       alt="Logo ENSPM"
+       style="width:80px;height:80px;
+              object-fit:contain;
+              border-radius:50%;
+              box-shadow:0 2px 12px rgba(0,0,0,0.12);">
+  <h2 class="mt-3 mb-0">Créer un compte</h2>
+  <p class="text-primary small fw-medium mb-0">
+    École Nationale Supérieure Polytechnique de Maroua
+  </p>
+  <p class="text-muted small">
+    Votre demande sera examinée par l'administrateur.
+  </p>
+</div>
+
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+      {{ message }}
+      <button type="button" class="btn-close"
+              data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+
+    <div class="card p-4">
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <!-- Informations personnelles -->
+        <h5 class="mb-3 text-primary">
+          <i class="bi bi-person me-2"></i>Informations personnelles
+        </h5>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-medium">{{ form.prenom.label }}</label>
+            {{ form.prenom }}
+            {% if form.prenom.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.prenom.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">{{ form.nom.label }}</label>
+            {{ form.nom }}
+            {% if form.nom.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.nom.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label fw-medium">{{ form.email.label }}</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.email.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">
+              {{ form.username.label }}
+            </label>
+            {{ form.username }}
+            <small class="text-muted">Ex: jean.mbarga</small>
+            {% if form.username.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.username.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-medium">{{ form.password.label }}</label>
+            {{ form.password }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium">
+              {{ form.password2.label }}
+            </label>
+            {{ form.password2 }}
+          </div>
+        </div>
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2">
+            {{ form.non_field_errors.0 }}
+          </div>
+        {% endif %}
+
+        <!-- Choix du rôle -->
+        <h5 class="mb-3 text-primary">
+          <i class="bi bi-shield me-2"></i>Mon rôle
+        </h5>
+        <div class="mb-4">
+          <label class="form-label fw-medium">{{ form.role.label }}</label>
+          {{ form.role }}
+        </div>
+
+        <!-- Champs étudiant -->
+        <div id="champs-etudiant" class="role-section"
+             style="display:none">
+          <div class="card bg-light p-3 mb-3">
+            <h6 class="text-muted mb-3">
+              <i class="bi bi-mortarboard me-1"></i>
+              Informations étudiant
+            </h6>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">{{ form.matricule.label }}</label>
+                {{ form.matricule }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">{{ form.niveau.label }}</label>
+                {{ form.niveau }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">{{ form.filiere.label }}</label>
+                {{ form.filiere }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">{{ form.departement.label }}</label>
+                {{ form.departement }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Champs enseignant -->
+        <div id="champs-enseignant" class="role-section"
+             style="display:none">
+          <div class="card bg-light p-3 mb-3">
+            <h6 class="text-muted mb-3">
+              <i class="bi bi-book me-1"></i>
+              Informations enseignant
+            </h6>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">{{ form.grade.label }}</label>
+                {{ form.grade }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">{{ form.specialite.label }}</label>
+                {{ form.specialite }}
+              </div>
+              <div class="col-12">
+                <label class="form-label">{{ form.departement.label }}</label>
+                {{ form.departement }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Champs chef -->
+        <div id="champs-chef" class="role-section" style="display:none">
+          <div class="card bg-light p-3 mb-3">
+            <h6 class="text-muted mb-3">
+              <i class="bi bi-building me-1"></i>
+              Informations chef de département
+            </h6>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">{{ form.departement.label }}</label>
+                {{ form.departement }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">{{ form.bureau.label }}</label>
+                {{ form.bureau }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document justificatif -->
+        <h5 class="mb-3 text-primary">
+          <i class="bi bi-file-earmark-check me-2"></i>
+          Document justificatif
+        </h5>
+        <div class="mb-4">
+          <label class="form-label fw-medium">
+            {{ form.document_justificatif.label }}
+          </label>
+          {{ form.document_justificatif }}
+          <small class="text-muted d-block mt-1">
+            <i class="bi bi-info-circle me-1"></i>
+            Étudiant : carte étudiante ou certificat de scolarité —
+            Enseignant : attestation de service —
+            Chef : arrêté de nomination.
+            Formats acceptés : PDF, JPG, PNG.
+          </small>
+          {% if form.document_justificatif.errors %}
+            <div class="text-danger small mt-1">
+              {{ form.document_justificatif.errors.0 }}
+            </div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100">
+          <i class="bi bi-send me-2"></i>Soumettre ma demande
+        </button>
+      </form>
+    </div>
+
+    <p class="text-center text-muted mt-3 small">
+      Vous avez déjà un compte ?
+      <a href="{% url 'requetes:connexion' %}">Se connecter</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function afficherChamps(role) {
+  // Cacher toutes les sections
+  document.querySelectorAll('.role-section').forEach(function(el) {
+    el.style.display = 'none';
+  });
+  // Afficher la section correspondante
+  if (role === 'etudiant') {
+    document.getElementById('champs-etudiant').style.display = 'block';
+  } else if (role === 'enseignant') {
+    document.getElementById('champs-enseignant').style.display = 'block';
+  } else if (role === 'chef') {
+    document.getElementById('champs-chef').style.display = 'block';
+  }
+}
+
+// Au chargement, déclencher pour le rôle déjà sélectionné
+// (utile si le formulaire est rechargé après une erreur)
+window.addEventListener('DOMContentLoaded', function() {
+  var select = document.querySelector('select[name="role"]');
+  if (select && select.value) {
+    afficherChamps(select.value);
+  }
+});
+</script>
+{% endblock %}

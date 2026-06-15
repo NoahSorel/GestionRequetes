@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% block titre %}Fiche de synthèse pour requête{% endblock %}
+
+{% block contenu %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    <!-- Bouton retour -->
+    <a href="{% url 'requetes:mes_requetes' %}"
+       class="btn btn-sm btn-outline-secondary mb-3">
+      <i class="bi bi-arrow-left me-1"></i>Retour
+    </a>
+
+    <!-- En-tête officielle -->
+    <div class="card mb-0"
+         style="border-bottom:none;border-radius:8px 8px 0 0">
+      <div class="card-body pb-2">
+        <div class="row align-items-center">
+
+          <!-- Colonne gauche — FR -->
+          <div class="col-4 text-center"
+               style="font-size:11px;line-height:1.6">
+            <div>République du Cameroun</div>
+            <div class="fw-bold">****</div>
+            <div>Paix – Travail – Patrie</div>
+            <div class="fw-bold">****</div>
+            <div>Ministère de l'Enseignement Supérieur</div>
+            <div class="fw-bold">****</div>
+            <div>Université de Maroua</div>
+            <div class="fw-bold">****</div>
+            <div class="fw-bold">
+              ECOLE NATIONALE SUPERIEURE<br>
+              POLYTECHNIQUE DE MAROUA
+            </div>
+            <div class="fw-bold">****</div>
+            <div>
+              Département des Enseignements<br>Scientifiques de Base
+            </div>
+          </div>
+
+          <!-- Logo central -->
+          {% load static %}
+
+<!-- Logo central -->
+<div class="col-4 text-center">
+  <img src="{% static 'images/logo.png' %}"
+       alt="Logo ENSPM"
+       style="width:90px;height:90px;
+              object-fit:contain;
+              border-radius:50%;">
+  <div style="font-size:10px;color:#666;margin-top:6px">
+    B.P./P.O. Box : 46 Maroua<br>
+    Tel: +237 222 29 15 41<br>
+    Site : www.enspm.univ.maroua.cm
+  </div>
+</div>
+
+          <!-- Colonne droite — EN -->
+          <div class="col-4 text-center"
+               style="font-size:11px;line-height:1.6">
+            <div>Republic of Cameroon</div>
+            <div class="fw-bold">****</div>
+            <div>Peace – Work – Fatherland</div>
+            <div class="fw-bold">****</div>
+            <div>Ministry of Higher Education</div>
+            <div class="fw-bold">****</div>
+            <div>The University of Maroua</div>
+            <div class="fw-bold">****</div>
+            <div class="fw-bold">
+              NATIONAL ADVANCED SCHOOL OF<br>
+              ENGINEERING OF MAROUA
+            </div>
+            <div class="fw-bold">****</div>
+            <div>
+              Department of Basic<br>Scientific Teachings
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Titre de la fiche -->
+        <div class="text-center mt-3 mb-2">
+          <h4 class="fw-bold text-uppercase letter-spacing-1 mb-0"
+              style="letter-spacing:2px">
+            Fiche de synthèse pour requête
+          </h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- Corps de la fiche -->
+    <div class="card"
+         style="border-top:2px solid #000;border-radius:0 0 8px 8px">
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- Nom, Matricule, Filière, Niveau -->
+          <div class="mb-3"
+               style="border-bottom:1px dotted #999;padding-bottom:8px">
+            <div class="row g-0 align-items-end">
+              <div class="col-12 mb-2">
+                <label style="font-size:13px">
+                  Nom et Prénom de l'étudiant :
+                </label>
+                <span class="ms-2 fw-bold" style="font-size:13px">
+                  {{ etudiant.user.get_full_name|upper }}
+                </span>
+                <div style="border-bottom:1px dotted #999;
+                            margin-top:2px"></div>
+              </div>
+              <div class="col-4">
+                <label style="font-size:13px">Matricule :</label>
+                <span class="ms-1 fw-bold" style="font-size:13px">
+                  {{ etudiant.matricule }}
+                </span>
+              </div>
+              <div class="col-4">
+                <label style="font-size:13px">Cycle/filière :</label>
+                <span class="ms-1 fw-bold" style="font-size:13px">
+                  {{ etudiant.filiere }}
+                </span>
+              </div>
+              <div class="col-4">
+                <label style="font-size:13px">Niveau :</label>
+                <span class="ms-1 fw-bold" style="font-size:13px">
+                  {{ etudiant.get_niveau_display }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nom et code UE -->
+          <div class="mb-3">
+            <label class="form-label" style="font-size:13px">
+              Nom et code de l'UE :
+            </label>
+            {{ form.nom_ue }}
+            {% if form.nom_ue.errors %}
+              <div class="text-danger small">
+                {{ form.nom_ue.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Objet de la requête — cases à cocher -->
+          <div class="mb-3">
+            <label style="font-size:13px;font-weight:500">
+              Objet de la requête
+              (cocher la case appropriée) :
+            </label>
+            <div class="d-flex flex-wrap gap-4 mt-2">
+              {% for value, label in form.objet.field.choices %}
+              <div class="form-check form-check-inline">
+                <input class="form-check-input"
+                       type="radio"
+                       name="objet"
+                       id="objet_{{ value }}"
+                       value="{{ value }}"
+                       style="width:16px;height:16px"
+                       {% if form.objet.value == value %}checked{% endif %}>
+                <label class="form-check-label"
+                       for="objet_{{ value }}"
+                       style="font-size:13px">
+                  {{ label }}
+                </label>
+              </div>
+              {% endfor %}
+            </div>
+            {% if form.objet.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.objet.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Commentaires -->
+          <div class="mb-3">
+            <label class="form-label" style="font-size:13px;font-weight:500">
+              Commentaires :
+            </label>
+            {{ form.commentaires }}
+            {% if form.commentaires.errors %}
+              <div class="text-danger small">
+                {{ form.commentaires.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Pièces justificatives -->
+          <div class="mb-3">
+            <label class="form-label" style="font-size:13px;font-weight:500">
+              Ajoutez une image du quitus de payement des droits universitaires
+              <span class="text-muted fw-normal">(obligatoire)</span> :
+            </label>
+            {{ form.piece_jointe }}
+            <small class="text-muted d-block mt-1">
+              <i class="bi bi-info-circle me-1"></i>
+              NB : Toute requête devra impérativement être accompagnée
+              d'une photocopie du quitus de payement des droits universitaires.
+            </small>
+          </div>
+
+          <!-- Date de dépôt (automatique) -->
+          <div class="text-end mb-3">
+            <span style="font-size:13px">
+              Date dépôt requête :
+              <strong>{% now "d/m/Y" %}</strong>
+            </span>
+          </div>
+
+          <!-- Séparateur administration -->
+          <div class="border rounded p-3 mb-4"
+               style="border-style:dashed !important;
+                      background:#f8f9fa">
+            <p class="text-center fw-bold small text-muted mb-0">
+              ── PARTIE RÉSERVÉE À L'ADMINISTRATION —
+              NE RIEN MENTIONNER ICI ──
+            </p>
+          </div>
+
+          <!-- Boutons -->
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-send me-2"></i>
+              Soumettre la fiche
+            </button>
+
+            <!-- Bouton vers l'ancien formulaire -->
+            <a href="{% url 'requetes:soumettre_requete' %}"
+               class="btn btn-outline-secondary">
+              <i class="bi bi-grid me-2"></i>
+              Autre type de requête
+            </a>
+
+            <a href="{% url 'requetes:mes_requetes' %}"
+               class="btn btn-outline-danger ms-auto">
+              <i class="bi bi-x me-1"></i>Annuler
+            </a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

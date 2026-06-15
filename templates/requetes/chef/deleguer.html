@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block titre %}Déléguer la requête{% endblock %}
+
+{% block contenu %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+
+    <a href="{% url 'requetes:chef_liste_requetes' %}"
+       class="btn btn-sm btn-outline-secondary mb-3">
+      <i class="bi bi-arrow-left me-1"></i>Retour
+    </a>
+
+    <!-- Rappel de la requête -->
+    <div class="card mb-4">
+      <div class="card-header fw-medium bg-light">
+        <i class="bi bi-file-text me-2"></i>Requête à déléguer
+      </div>
+      <div class="card-body">
+        <h5 class="mb-1">{{ requete.titre }}</h5>
+        <small class="text-muted">
+          <i class="bi bi-person me-1"></i>
+          {{ requete.etudiant.user.get_full_name }}
+          ({{ requete.etudiant.matricule }})
+          &nbsp;·&nbsp;
+          <i class="bi bi-tag me-1"></i>{{ requete.type_requete }}
+        </small>
+        <p class="mt-2 mb-0 text-muted">{{ requete.description }}</p>
+      </div>
+    </div>
+
+    <!-- Formulaire de délégation -->
+    <div class="card">
+      <div class="card-header fw-medium">
+        <i class="bi bi-arrow-right-circle me-2"></i>
+        Choisir le destinataire
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label fw-medium">Déléguer à</label>
+            {{ form.type_destinataire }}
+          </div>
+
+          <!-- Section enseignant -->
+          <div id="section-enseignant" class="mb-3" style="display:none">
+            <label class="form-label fw-medium">Choisir l'enseignant</label>
+            {{ form.enseignant }}
+            {% if form.enseignant.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.enseignant.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Section directeur -->
+          <div id="section-directeur" class="mb-3" style="display:none">
+            <label class="form-label fw-medium">Choisir le directeur</label>
+            {{ form.directeur }}
+            {% if form.directeur.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.directeur.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-medium">
+              Motif de la délégation
+            </label>
+            {{ form.motif }}
+            <small class="text-muted">
+              Expliquez pourquoi vous déléguez cette requête.
+            </small>
+            {% if form.motif.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.motif.errors.0 }}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning">
+              <i class="bi bi-arrow-right-circle me-1"></i>
+              Confirmer la délégation
+            </button>
+            <a href="{% url 'requetes:chef_liste_requetes' %}"
+               class="btn btn-outline-secondary">
+              Annuler
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Afficher le bon champ selon le type de destinataire
+function toggleDestinataire(val) {
+  document.getElementById('section-enseignant').style.display =
+    val === 'enseignant' ? 'block' : 'none';
+  document.getElementById('section-directeur').style.display =
+    val === 'directeur' ? 'block' : 'none';
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  var sel = document.querySelector('select[name="type_destinataire"]');
+  if (sel) {
+    sel.addEventListener('change', function() {
+      toggleDestinataire(this.value);
+    });
+    toggleDestinataire(sel.value);
+  }
+});
+</script>
+{% endblock %}

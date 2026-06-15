@@ -1,0 +1,99 @@
+<!-- templates/requetes/auth/connexion.html -->
+
+{% extends 'base.html' %}
+{% load static %}
+{% block titre %}Connexion — GestionRequêtes{% endblock %}
+
+{% block contenu %}
+<div class="row justify-content-center mt-4">
+  <div class="col-sm-10 col-md-6 col-lg-5">
+
+    <!-- En-tête -->
+
+<div class="text-center mb-4">
+  <img src="{% static 'images/logo.png' %}"
+       alt="Logo ENSPM"
+       style="width:90px;height:90px;
+              object-fit:contain;
+              border-radius:50%;
+              box-shadow:0 2px 12px rgba(0,0,0,0.12);">
+  <h2 class="mt-3 mb-0">GestionRequêtes</h2>
+  <p class="text-primary small fw-medium mb-0">
+    École Nationale Supérieure Polytechnique de Maroua
+  </p>
+  <p class="text-muted small">Connectez-vous à votre espace</p>
+</div>
+
+    <!-- Messages d'erreur -->
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+      {{ message }}
+      <button type="button" class="btn-close"
+              data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+
+    <!-- Formulaire -->
+    <div class="card p-4">
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label fw-medium">
+            <i class="bi bi-person me-1"></i>Nom d'utilisateur
+          </label>
+          <input type="text"
+                 name="username"
+                 class="form-control form-control-lg"
+                 placeholder="votre.nom"
+                 autofocus required>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-medium">
+            <i class="bi bi-lock me-1"></i>Mot de passe
+          </label>
+          <input type="password"
+                 name="password"
+                 class="form-control form-control-lg"
+                 placeholder="••••••••"
+                 required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+        </button>
+
+        <!-- Ajouter après le bouton Se connecter -->
+        <hr class="my-3">
+        <p class="text-center text-muted small mb-0">
+          Pas encore de compte ?
+          <a href="{% url 'requetes:inscription' %}" class="fw-medium">
+            Faire une demande d'inscription
+          </a>
+        </p>
+      </form>
+    </div>
+
+    <!-- Rôles disponibles -->
+    <div class="card mt-3 p-3">
+      <p class="text-muted small mb-2 fw-medium">Accès par rôle :</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <span class="badge rounded-pill px-3 py-2"
+              style="background:#EEEDFE; color:#3C3489;">
+          Étudiant
+        </span>
+        <span class="badge rounded-pill px-3 py-2"
+              style="background:#E1F5EE; color:#085041;">
+          Chef de département
+        </span>
+        <span class="badge rounded-pill px-3 py-2"
+              style="background:#FAEEDA; color:#633806;">
+          Délégué
+        </span>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

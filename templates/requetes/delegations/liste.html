@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block titre %}Mes délégations{% endblock %}
+
+{% block contenu %}
+
+<!-- En-tête -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-0">Mes délégations reçues</h2>
+    <small class="text-muted">
+      Bonjour {{ user.get_full_name }} —
+      {% if user.profil_enseignant %}
+        {{ user.profil_enseignant.grade }}
+      {% elif user.profil_directeur %}
+        Directeur
+      {% endif %}
+    </small>
+  </div>
+</div>
+
+<!-- Statistiques -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card text-center p-3">
+      <div class="fs-2 fw-bold text-primary">
+        {{ delegations.count }}
+      </div>
+      <div class="small text-muted">Total reçues</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center p-3">
+      <div class="fs-2 fw-bold text-warning">
+        {{ delegations|length }}
+      </div>
+      <div class="small text-muted">En attente</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center p-3">
+      <div class="fs-2 fw-bold text-success">
+        {% with traitees=delegations|dictsortreversed:"statut" %}
+          {{ delegations.count }}
+        {% endwith %}
+      </div>
+      <div class="small text-muted">Traitées</div>
+    </div>
+  </div>
+</div>
+
+<!-- Liste des délégations -->
+{% if delegations %}
+  {% for deleg in delegations %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start">
+
+        <!-- Infos principales -->
+        <div class="flex-1">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <h5 class="mb-0">{{ deleg.requete.titre }}</h5>
+            <span class="badge rounded-pill px-3
+              {% if deleg.statut == 'en_attente' %}bg-warning text-dark
+              {% else %}bg-success{% endif %}">
+              {{ deleg.get_statut_display }}
+            </span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 text-muted small mb-2">
+            <span>
+              <i class="bi bi-person me-1"></i>
+              Étudiant :
+              <strong>
+                {{ deleg.requete.etudiant.user.get_full_name }}
+              </strong>
+              ({{ deleg.requete.etudiant.matricule }})
+            </span>
+            <span>
+              <i class="bi bi-tag me-1"></i>
+              {{ deleg.requete.type_requete }}
+            </span>
+            <span>
+              <i class="bi bi-person-badge me-1"></i>
+              Délégué par :
+              <strong>{{ deleg.chef.user.get_full_name }}</strong>
+            </span>
+            <span>
+              <i class="bi bi-calendar me-1"></i>
+              {{ deleg.date_delegation|date:"d/m/Y à H:i" }}
+            </span>
+          </div>
+
+          <!-- Motif de la délégation -->
+          <div class="alert alert-light border py-2 mb-0">
+            <i class="bi bi-chat-quote me-1 text-muted"></i>
+            <span class="text-muted small">
+              <strong>Motif :</strong> {{ deleg.motif }}
+            </span>
+          </div>
+
+          <!-- Réponse déjà donnée -->
+          {% if deleg.reponse_delegation %}
+          <div class="alert alert-success py-2 mt-2 mb-0">
+            <i class="bi bi-check-circle me-1"></i>
+            <strong>Votre réponse :</strong>
+            {{ deleg.reponse_delegation|truncatechars:100 }}
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Bouton action -->
+        <div class="ms-3 flex-shrink-0">
+          {% if deleg.statut == 'en_attente' %}
+            <a href="{% url 'requetes:traiter_delegation' deleg.pk %}"
+               class="btn btn-primary">
+              <i class="bi bi-pen me-1"></i>Traiter
+            </a>
+          {% else %}
+            <span class="btn btn-success disabled">
+              <i class="bi bi-check-lg me-1"></i>Traitée
+            </span>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+{% else %}
+  <!-- Aucune délégation -->
+  <div class="card text-center py-5">
+    <div class="text-muted">
+      <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+      <p class="mb-0">Aucune délégation reçue pour l'instant.</p>
+      <small>
+        Vous serez notifié dès qu'un chef de département
+        vous délègue une requête.
+      </small>
+    </div>
+  </div>
+{% endif %}
+
+{% endblock %}

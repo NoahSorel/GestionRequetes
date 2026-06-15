@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block titre %}Accueil — GestionRequêtes{% endblock %}
+
+{% block contenu %}
+
+<!-- Hero section -->
+<div class="row justify-content-center text-center py-5">
+  <div class="col-lg-7">
+
+    <!-- Logo ENSPM -->
+    <img src="{% static 'images/logo.png' %}"
+         alt="Logo ENSPM"
+         style="width:120px;height:120px;
+                object-fit:contain;
+                border-radius:50%;
+                box-shadow:0 4px 20px rgba(0,0,0,0.15);">
+
+    <h1 class="mt-3 mb-2 fw-bold">GestionRequêtes</h1>
+    <p class="text-primary fw-medium mb-1">
+      École Nationale Supérieure Polytechnique de Maroua
+    </p>
+    <p class="lead text-muted mb-4">
+      Soumettez, suivez et traitez vos demandes administratives
+      en toute simplicité.
+    </p>
+
+    {% if user.is_authenticated %}
+      <a href="{% url 'requetes:tableau_de_bord' %}"
+         class="btn btn-primary btn-lg px-5">
+        <i class="bi bi-grid me-2"></i>Mon tableau de bord
+      </a>
+    {% else %}
+      <div class="d-flex gap-3 justify-content-center">
+        <a href="{% url 'requetes:connexion' %}"
+           class="btn btn-primary btn-lg px-5">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+        </a>
+        <a href="{% url 'requetes:inscription' %}"
+           class="btn btn-outline-primary btn-lg px-5">
+          <i class="bi bi-person-plus me-2"></i>S'inscrire
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<hr class="my-4">
+
+<!-- Les 3 rôles -->
+<div class="row g-4 mb-5">
+
+  <div class="col-md-4">
+    <div class="card h-100 text-center p-4">
+      <div class="mb-3">
+        <i class="bi bi-person-circle text-primary"
+           style="font-size:2.5rem"></i>
+      </div>
+      <h5 class="fw-bold">Étudiant</h5>
+      <p class="text-muted small">
+        Soumettez vos demandes administratives directement
+        à votre chef de département : attestations, relevés
+        de notes, transferts et bien plus.
+      </p>
+      <ul class="list-unstyled text-muted small text-start mt-2">
+        <li><i class="bi bi-check text-success me-1"></i>
+            Soumettre une requête</li>
+        <li><i class="bi bi-check text-success me-1"></i>
+            Suivre l'état en temps réel</li>
+        <li><i class="bi bi-check text-success me-1"></i>
+            Joindre des documents</li>
+        <li><i class="bi bi-check text-success me-1"></i>
+            Recevoir une réponse officielle</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card h-100 text-center p-4 border-primary">
+      <div class="mb-3">
+        <i class="bi bi-person-badge text-primary"
+           style="font-size:2.5rem"></i>
+      </div>
+      <h5 class="fw-bold">Chef de département</h5>
+      <p class="text-muted small">
+        Recevez et gérez toutes les requêtes des étudiants
+        de votre département. Traitez directement ou
+        déléguez selon la nature de la demande.
+      </p>
+      <ul class="list-unstyled text-muted small text-start mt-2">
+        <li><i class="bi bi-check text-success me-1"></i>
+            Voir toutes les requêtes reçues</li>
+        <li><i class="bi bi-check text-success me-1"></i>
+            Traiter directement</li>
+        <li><i class="bi bi-check text-success me-1"></i>
+            Déléguer à un enseignant</li>
+        <li><i class="bi bi-check text-success me-1"></i>
+            Déléguer au directeur</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card h-100 text-center p-4">
+      <div class="mb-3">
+        <i class="bi bi-people text-primary"
+           style="font-size:2.5rem"></i>
+      </div>
+      <h5 class="fw-bold">Enseignant / Directeur</h5>
+      <p class="text-muted small">
+        Recevez les requêtes qui vous sont déléguées
+        par le chef de département et apportez
+        votre réponse officielle.
+      </p>
+      <ul class="list-unstyled text-muted small text-start mt-2">
+        <li><i class="bi bi-check text-success me-1"></i>
+            Voir les délégations reçues</li>
+        <li><i class="bi bi-check text-success me-1"></i>
+            Consulter les détails complets</li>
+        <li><i class="bi bi-check text-success me-1"></i>
+            Soumettre une réponse officielle</li>
+        <li><i class="bi bi-check text-success me-1"></i>
+            Historique des traitements</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- Types de requêtes disponibles -->
+<div class="card mb-5">
+  <div class="card-header fw-medium">
+    <i class="bi bi-list-check me-2"></i>
+    Types de requêtes disponibles
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center p-2">
+          <i class="bi bi-file-earmark-text text-primary fs-4 d-block mb-1">
+          </i>
+          <small class="text-muted">Attestation de scolarité</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center p-2">
+          <i class="bi bi-clipboard-data text-primary fs-4 d-block mb-1">
+          </i>
+          <small class="text-muted">Relevé de notes</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center p-2">
+          <i class="bi bi-arrow-left-right text-primary fs-4 d-block mb-1">
+          </i>
+          <small class="text-muted">Transfert</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center p-2">
+          <i class="bi bi-patch-check text-primary fs-4 d-block mb-1">
+          </i>
+          <small class="text-muted">Équivalence</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center p-2">
+          <i class="bi bi-person-workspace text-primary fs-4 d-block mb-1">
+          </i>
+          <small class="text-muted">Tutorat</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="text-center p-2">
+          <i class="bi bi-three-dots text-primary fs-4 d-block mb-1">
+          </i>
+          <small class="text-muted">Et bien d'autres...</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Comment ça marche -->
+<div class="mb-5">
+  <h4 class="fw-bold text-center mb-4">
+    Comment ça marche ?
+  </h4>
+  <div class="row g-3">
+
+    <div class="col-md-3">
+      <div class="card text-center p-3 h-100">
+        <div class="rounded-circle bg-primary text-white mx-auto mb-3
+             d-flex align-items-center justify-content-center fw-bold"
+             style="width:40px;height:40px">1</div>
+        <h6 class="fw-bold">Inscription</h6>
+        <p class="text-muted small mb-0">
+          Créez votre compte en précisant votre rôle
+          et en fournissant un document justificatif.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center p-3 h-100">
+        <div class="rounded-circle bg-primary text-white mx-auto mb-3
+             d-flex align-items-center justify-content-center fw-bold"
+             style="width:40px;height:40px">2</div>
+        <h6 class="fw-bold">Soumission</h6>
+        <p class="text-muted small mb-0">
+          L'étudiant soumet sa requête avec une description
+          détaillée et une pièce jointe si nécessaire.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center p-3 h-100">
+        <div class="rounded-circle bg-primary text-white mx-auto mb-3
+             d-flex align-items-center justify-content-center fw-bold"
+             style="width:40px;height:40px">3</div>
+        <h6 class="fw-bold">Traitement</h6>
+        <p class="text-muted small mb-0">
+          Le chef examine la requête, la traite directement
+          ou la délègue à l'enseignant ou au directeur.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center p-3 h-100">
+        <div class="rounded-circle bg-primary text-white mx-auto mb-3
+             d-flex align-items-center justify-content-center fw-bold"
+             style="width:40px;height:40px">4</div>
+        <h6 class="fw-bold">Réponse</h6>
+        <p class="text-muted small mb-0">
+          L'étudiant reçoit une réponse officielle
+          et peut consulter l'état de sa requête
+          à tout moment.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="text-center text-muted small py-3 border-top">
+  <i class="bi bi-mortarboard-fill me-1"></i>
+  GestionRequêtes — Plateforme de gestion administrative
+</div>
+
+{% endblock %}

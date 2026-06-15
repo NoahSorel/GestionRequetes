@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block titre %}Traiter la délégation{% endblock %}
+
+{% block contenu %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+
+    <a href="{% url 'requetes:mes_delegations' %}"
+       class="btn btn-sm btn-outline-secondary mb-3">
+      <i class="bi bi-arrow-left me-1"></i>Retour
+    </a>
+
+    <!-- Informations sur la requête déléguée -->
+    <div class="card mb-4">
+      <div class="card-header fw-medium bg-light">
+        <i class="bi bi-file-text me-2"></i>Requête déléguée
+      </div>
+      <div class="card-body">
+        <h5 class="mb-2">{{ delegation.requete.titre }}</h5>
+        <table class="table table-borderless mb-0 small">
+          <tr>
+            <td class="text-muted" style="width:140px">Étudiant</td>
+            <td>
+              <strong>
+                {{ delegation.requete.etudiant.user.get_full_name }}
+              </strong>
+              <span class="text-muted ms-1">
+                ({{ delegation.requete.etudiant.matricule }})
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td class="text-muted">Filière</td>
+            <td>
+              {{ delegation.requete.etudiant.filiere }} —
+              {{ delegation.requete.etudiant.get_niveau_display }}
+            </td>
+          </tr>
+          <tr>
+            <td class="text-muted">Type</td>
+            <td>{{ delegation.requete.type_requete }}</td>
+          </tr>
+          <tr>
+            <td class="text-muted">Description</td>
+            <td>{{ delegation.requete.description }}</td>
+          </tr>
+          {% if delegation.requete.piece_jointe %}
+          <tr>
+            <td class="text-muted">Pièce jointe</td>
+            <td>
+              <a href="{{ delegation.requete.piece_jointe.url }}"
+                 target="_blank"
+                 class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-paperclip me-1"></i>Voir le document
+              </a>
+            </td>
+          </tr>
+          {% endif %}
+          <tr>
+            <td class="text-muted">Délégué par</td>
+            <td>
+              <strong>{{ delegation.chef.user.get_full_name }}</strong>
+              — Chef du département
+              {{ delegation.chef.departement }}
+            </td>
+          </tr>
+          <tr>
+            <td class="text-muted">Date</td>
+            <td>{{ delegation.date_delegation|date:"d/m/Y à H:i" }}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Motif de délégation -->
+    <div class="card mb-4">
+      <div class="card-header fw-medium bg-light">
+        <i class="bi bi-chat-quote me-2"></i>
+        Motif de la délégation
+      </div>
+      <div class="card-body">
+        <p class="mb-0 text-muted fst-italic">
+          "{{ delegation.motif }}"
+        </p>
+      </div>
+    </div>
+
+    <!-- Formulaire de réponse -->
+    <div class="card">
+      <div class="card-header fw-medium">
+        <i class="bi bi-pen me-2"></i>Votre réponse
+      </div>
+      <div class="card-body">
+
+        {% if delegation.statut == 'traitee' %}
+          <!-- Déjà traitée -->
+          <div class="alert alert-success">
+            <i class="bi bi-check-circle me-2"></i>
+            <strong>Vous avez déjà traité cette délégation.</strong>
+          </div>
+          <div class="card bg-light p-3">
+            <p class="text-muted small mb-1">Votre réponse :</p>
+            <p class="mb-0">{{ delegation.reponse_delegation }}</p>
+          </div>
+          <a href="{% url 'requetes:mes_delegations' %}"
+             class="btn btn-outline-secondary mt-3">
+            <i class="bi bi-arrow-left me-1"></i>Retour
+          </a>
+
+        {% else %}
+          <!-- Formulaire -->
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-4">
+              <label class="form-label fw-medium">
+                Réponse officielle
+                <span class="text-muted fw-normal small">
+                  (sera transmise à l'étudiant et au chef)
+                </span>
+              </label>
+              <textarea
+                name="reponse"
+                class="form-control"
+                rows="5"
+                placeholder="Rédigez votre réponse détaillée ici..."
+                required></textarea>
+              <small class="text-muted">
+                <i class="bi bi-info-circle me-1"></i>
+                Soyez précis. Cette réponse sera la réponse
+                officielle transmise à l'étudiant.
+              </small>
+            </div>
+
+            <!-- Aperçu du destinataire -->
+            <div class="alert alert-info py-2 mb-4">
+              <i class="bi bi-send me-1"></i>
+              Votre réponse sera envoyée à
+              <strong>
+                {{ delegation.requete.etudiant.user.get_full_name }}
+              </strong>
+              et au chef
+              <strong>{{ delegation.chef.user.get_full_name }}</strong>.
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-lg me-2"></i>
+                Soumettre ma réponse
+              </button>
+              <a href="{% url 'requetes:mes_delegations' %}"
+                 class="btn btn-outline-secondary">
+                Annuler
+              </a>
+            </div>
+          </form>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
